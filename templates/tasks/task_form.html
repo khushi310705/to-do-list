@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }} — Daylist{% endblock %}
+{% block content %}
+<section class="form-wrap">
+  <a class="back-link" href="{% url 'task_list' %}">← Back to tasks</a>
+  <p class="eyebrow">MAKE IT HAPPEN</p>
+  <h1>{{ page_title }}<em>.</em></h1>
+  <p class="subheading">Write it down. You’re one step closer.</p>
+  <form method="post" class="task-form">
+    {% csrf_token %}
+    {% for field in form %}
+      <div class="field">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}
+        {% for error in field.errors %}<small class="error">{{ error }}</small>{% endfor %}
+      </div>
+    {% endfor %}
+    {% if form.non_field_errors %}<div class="error">{{ form.non_field_errors }}</div>{% endif %}
+    <div class="form-actions"><button class="button primary" type="submit">Save task</button><a class="button secondary" href="{% url 'task_list' %}">Cancel</a></div>
+  </form>
+</section>
+{% endblock %}
